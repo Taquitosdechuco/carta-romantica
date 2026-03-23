@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Libro Romántico 💛</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: blueviolet;
+    font-family: 'Georgia', serif;
+}
+
+/* LIBRO */
+.libro {
+    width: 300px;
+    height: 400px;
+    perspective: 1000px;
+}
+
+.portada, .pagina {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    transition: transform 1s;
+}
+
+/* PORTADA */
+.portada {
+    background: #ff4d6d;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* PAGINA */
+.pagina {
+    background: white;
+    padding: 20px;
+    transform: rotateY(180deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ANIMACION ABRIR */
+.libro.abierto .portada {
+    transform: rotateY(-180deg);
+}
+
+.libro.abierto .pagina {
+    transform: rotateY(0deg);
+}
+
+/* TEXTO */
+h1 {
+    color: #ff4d6d;
+    text-align: center;
+}
+
+p {
+    font-size: 15px;
+    color: #333;
+    margin: 10px 0;
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="libro" onclick="abrirLibro()">
+    <div class="portada">
+        📖 Para Ti 💛
+    </div>
+
+    <div class="pagina">
+        <h1>Mi Historia Favorita</h1>
+        <p id="frase">Desde que llegaste, mi mundo cambió completamente...</p>
+
+        <button onclick="cambiarFrase(event)">Siguiente 💌</button>
+    </div>
+</div>
+
+<script>
+function abrirLibro() {
+    document.querySelector(".libro").classList.add("abierto");
+}
+
+function cambiarFrase(e) {
+    e.stopPropagation(); // evita que cierre/abra el libro
+
+    const frases = [
+        "Eres la casualidad más bonita que llegó a mi vida",
+        "Si pudiera elegir de nuevo, te elegiría siempre",
+        "Contigo todo tiene sentido",
+        "Eres mi pensamiento favorito del día",
+        "Me gustas más de lo que puedo explicar con palabras",
+        "Eres la mejor casualidad que llegó a mi vida.", 
+        "Contigo entendí que el amor sí existe.",
+        "No sabía lo que me faltaba… hasta que llegaste tú.",
+        "Eres mi lugar favorito, incluso sin moverme.",
+        "Si el día se pone gris, tú eres mi color.",
+        "Me gustas más de lo que puedo explicar.",
+        "Eres mi pensamiento favorito todos los días.",
+        "No eres perfecta, pero eres perfecta para mí.",
+        "Contigo todo tiene sentido.",
+        "Eres ese “sí” que nunca dudaría en repetir",
+        "Mi plan favorito siempre eres tú.",
+        "Tienes esa magia que mejora cualquier momento.",
+        "Desde que estás, todo se siente diferente… mejor.",
+        "No busco a nadie más, te encontré a ti.",
+        "Eres mi paz en medio del caos.",
+        "Me encantas en todas tus versiones.",
+        "Tu sonrisa vale más que mil palabras",
+        "Eres lo primero que pienso al despertar.",
+        "Y sin darme cuenta… ya eras todo para mí.",
+        "Me haces feliz de una forma que no sabía que existía.",
+    ];
+
+    let random = Math.floor(Math.random() * frases.length);
+    document.getElementById("frase").innerText = frases[random];
+}
+</script>
+
+</body>
+</html>
